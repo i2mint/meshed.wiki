@@ -17,9 +17,128 @@ pipelines, or even a simple composition of functions -- but know, as you have th
 
 ## Pipelines
 
+Though the term [pipeline](https://en.wikipedia.org/wiki/Pipeline_(computing)) has snowballed a more general meaning recently, 
+we take it as "function composition": A sequence of functions where the output of one is connected to the input of the next.
+
+```python
+def this(a, b=1):
+    return a + b
+def that(x, b=2):
+    return x * b
+def greet(y):
+    return f"Hello {y}!"
+
+pipe = Pipe([this, that, greet])
+```
+
+Here, `pipe` will take a number, add `1` to it, then multiply by `2`, and finally return a string that says hello to the resulting number.
+
 ## DAGs
 
+A [DAG (Directed Acyclic Graph)](https://en.wikipedia.org/wiki/Directed_acyclic_graph) subsumes the pipeline in that functions are be input-output connected in any way that doesn't create "directed cycles". 
+
+This in includes pipelines like 
+
+```
+   a   
+   │
+   ▼
+┌───────┐
+│ this  │
+└───────┘
+   │
+   ▼
+   x   
+   │
+   ▼
+┌───────┐
+│ that  │
+└───────┘
+   │
+   ▼
+   y   
+   │
+   ▼
+┌───────┐
+│ greet │
+└───────┘
+```
+but could also have structures such as
+
+
+```
+                a        ─┐
+                          │
+           │              │
+           │              │
+           ▼              │
+         ┌─────────────┐  │
+ b=  ──▶ │    _add     │  │
+         └─────────────┘  │
+           │              │
+           │              │
+           ▼              │
+                          │
+                x         │
+                          │
+           │              │
+           │              │
+           ▼              │
+         ┌─────────────┐  │
+ y=  ──▶ │ the_product │  │
+         └─────────────┘  │
+           │              │
+           │              │
+           ▼              │
+                          │
+              mult        │
+                          │
+           │              │
+           │              │
+           ▼              │
+         ┌─────────────┐  │
+         │    _exp     │ ◀┘
+         └─────────────┘
+           │
+           │
+           ▼
+
+               exp
+```
+
+In the case of pipelines, specifying structure is easy: You just need to specify the sequence of functions, 
+and if these functions were made so that all (but possibly the first function) of them have only one required argument, 
+no further information is needed. 
+
+But in the case of DAGs, for each function that is not an "entry" function, 
+you need to specify where it should get all its required arguments from. 
+
+One can specify each connection between function inputs and outputs explicitly, or specify rules that can infer these connections 
+from properties of the functions themselves, such as type annotations, function names and/or argument names. 
+
+See in the example below (which creates the DAG shown above) how the output of `add` is connected to the first argument of `mult` via its 
+argument name and how the output of `mult` is connected to the first argument of `exp` via the function name.
+
+```python
+from meshed.dag import DAG, FuncNode
+
+def add(a, b=1):
+    return a + b
+def mult(x, y=3):
+    return x * y
+def exp(mult, a):
+    return mult ** a
+func_nodes = [
+    FuncNode(add, out='x'),
+    FuncNode(mult, name='the_product'),
+    FuncNode(exp)
+]
+
+dag = DAG(func_nodes)
+```
+
 ## Path finders
+
 
 ## Try-until
 
