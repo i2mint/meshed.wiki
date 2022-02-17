@@ -72,3 +72,5 @@ ins | descendants(ins) | descendants(ins | descendants(ins))
 
 ```
 
+In our example: **ins=['a','b','c']**
+
