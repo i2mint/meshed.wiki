@@ -4,16 +4,33 @@ Let's consider a simple dag:
 
 <img width="40%" alt="subdag" src="https://user-images.githubusercontent.com/17656072/154514231-47feefcf-3b98-4e38-bad2-c902b8f04a4e.png">
 
-## Expected behavior
+## Expected behavior for subdags with only input names (no output names)
 ### subdag with all coparents present
 In the dag above, _prediction_ is a **coparent** of _truth_, because they share the same child _confusion_count_
 
 ```python
-subdag = sdag[['threshold', 'predict_proba'],:]
+subdag = sdag[['truth', 'prediction', 'confusion_value'],:]
 subdag.dot_digraph()
 ```
 
 This code gives the expected result:
 
-<img width="20%" alt="subdag1" src="https://user-images.githubusercontent.com/17656072/154515581-6ae416b0-6dd6-4b26-ad9d-a610008ff228.png">
+<img width="20%" alt="subdag2" src="https://user-images.githubusercontent.com/17656072/154516173-9b6a7ec9-f2a1-4fd1-b7d8-5d317bc03683.png">
 
+### subdag with missing coparents in the output
+If in the above, _prediction_ is missing,  the subdag generated is the same (i.e the missing coparent should be added, at least by default)
+This is already the case.
+
+```python
+subdag = sdag[['truth', 'confusion_value'],:]
+subdag.dot_digraph()
+```
+
+### subdag with missing coparents in some descendant
+For example we consider 
+```python
+subdag = sdag[['truth', 'prediction'],:]
+subdag.dot_digraph()
+```
+
+That means that _confusion_value_ is now absent
