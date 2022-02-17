@@ -33,4 +33,42 @@ subdag = sdag[['truth', 'prediction'],:]
 subdag.dot_digraph()
 ```
 
-That means that _confusion_value_ is now absent
+That means that _confusion_value_ is now absent.
+
+# Current error in the get item
+```python
+def f(a,b):
+    return a+b
+
+def g(b,c):
+    return b*c
+
+def h(f,g):
+    return f-g
+
+mydag = DAG([f,g,h])
+```
+
+
+<img width="20%" alt="subdag4" src="https://user-images.githubusercontent.com/17656072/154520429-9d1c5111-19f7-4d32-bae2-94767aee4c80.png">
+
+```python
+smydag = mydag[['a','b','c'],:]
+smydag.dot_digraph()
+```
+
+This produces the wrong result:
+<img width="20%" alt="subdag5" src="https://user-images.githubusercontent.com/17656072/154520912-f29f3e51-acf0-45bf-b2cc-c2fa1bd28d37.png">
+
+Why is that?
+Because of the following:
+```python
+ins | descendants(ins)
+```
+
+is not the same as:
+```python
+ins | descendants(ins) | descendants(ins | descendants(ins))
+
+```
+
