@@ -3,7 +3,7 @@ The original idea of `meshed` is to offer tools to combine python objects to cre
 An underlying problem to enable the destiny of `meshed` is "path finding" or more precisely "computational path resolution". 
 The problem is related to `DAG` slicing. Given a `dag` and a tuple of input and output identifiers, `dag[inputs:outputs]` is a dag that gets us from the desired `inputs` to the desired `outputs` -- more precisely, it's a callable that let's us compute `outputs` from the given `inputs`. 
 
-This is an instance of computational path resolution but for a DAG. We want the same but for any collection of objects (along with connectivity information). One instance of this would be if all these objects are DAGs themselves, sharing some identifiers...
+This is a special case of computational path resolution but for a DAG. We want the same but for any collection of objects (along with connectivity information). One instance of this would be if all these objects are DAGs themselves, sharing some identifiers...
 
 
 <img width="1156" alt="image" src="https://user-images.githubusercontent.com/1906276/167908883-dc72ac32-bd5d-4fe1-900b-64318f208d58.png">
