@@ -139,6 +139,25 @@ dag = DAG(func_nodes)
 
 ## Path finders
 
+![image](https://user-images.githubusercontent.com/1906276/181629919-a882aac5-8398-4368-9dbe-cd1d90bffd8a.png)
+
+This digraph doesn't represent a DAG computation. In fact, it's not a DAG since it has a directed cycle! 
+
+Instead here each node represents a variable kind and an edge represents a function that can transform/compute one kind from another. 
+
+The general object illustrated here is one that relates sets of variable kinds to other ones. 
+(Note often functions require more than one variable, but we don't represent this case here, for simplicity.)
+
+The intended use of such an object is to allow a user to get one set of variables from another set of variables without having to manually specify how to do so. For example, a user can specify that they need to have the `wfs` corresponding to a specific `folder_path`, and the object will be able to find a computational path to do so. It may be that there's several ways (such as is the case here) to do so, in which case, some rule will decide which path to offer. This rule could for example assume that the path with the least edges must be more efficient and use that. 
+
+Note as well that this object can have cycles: Here, we may want to save some `wfs` as files of a `folder_path` folder. Our current object enables us to do that too. 
+
+One typical application of such path finder object arises when we want to overload a function to "Postelize" it, enabling it to handle several types of inputs. For example, our function could have a `wfs` input, waveforms which the function expects to be given as a list of lists. 
+* If we wanted to enable the user to specify a folder containing `.wav` files that should be used to create these waveforms, we could include some `if... then... transform` code in the function to handle this. 
+* Better would be to bring this code outside the main function, and use it inside that main function to do our bidding.
+* Even more elegant, and reusable, would be to write a decorator that can be applied to any function using `wfs` (recognized by name and/or type, say).
+* Our path finder object brings it yet to another level, allowing us to encapsulate not only this logic from `folder_path` to `wfs`, but from many different intertwined variable kinds.
+
 
 ## Try-until
 
