@@ -145,9 +145,9 @@ dag = DAG(func_nodes)
 
 # More to come... (just notes below)
 
-Enabling the specification of how the different components (say functions)
+Enabling the specification of how the different components (say functions) can be connected.
 
-Letting a automatic (or semi-automatic) system assemble (or propose assembly structures)
+Letting a automatic (or semi-automatic) system assemble (or propose assembly structures).
 
 Connect by name, connect by type, connect by expected behavior etc.
 
