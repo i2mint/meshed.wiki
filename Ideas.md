@@ -158,6 +158,7 @@ One typical application of such path finder object arises when we want to overlo
 * Even more elegant, and reusable, would be to write a decorator that can be applied to any function using `wfs` (recognized by name and/or type, say).
 * Our path finder object brings it yet to another level, allowing us to encapsulate not only this logic from `folder_path` to `wfs`, but from many different intertwined variable kinds.
 
+Note; after writing this, realized I already had in another wiki devoted to this: [Computational Path Resolution](https://github.com/i2mint/meshed/wiki/Computational-path-resolution)
 
 ## Try-until
 
