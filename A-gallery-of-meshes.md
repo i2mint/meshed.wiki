@@ -185,6 +185,22 @@ customer -> [POC] -> customer
 
 ```
 
+## To illustrate file system and nested mappings
+
+<img width="528" alt="image" src="https://github.com/i2mint/meshed/assets/1906276/2dc3d42a-8d40-4715-a008-1c0b1bd6cc37">
+
+```python
+import qo
+
+qo.dgdisp("""
+[a] -> b, c, [d]
+d -> e, [f], [g]
+g -> h, i   
+e -> ee, eee
+ee [label="e.name" shape="none"]
+eee [label="e.date" shape="none"]
+""")
+```
 
 # Terminology mindmap
 
