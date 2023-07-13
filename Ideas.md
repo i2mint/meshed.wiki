@@ -1,6 +1,6 @@
 # Mesh makers/compilers
 
-The main idea of mesh is to provide tools to assist in the systematic assembly of python objects. 
+The main idea of mesh is to provide tools to assist in the **systematic assembly** and **operation** of python **objects**. 
 
 By "assembly" we mean the definition of how the different python objects should interact. 
 Typically, we define this assembly by writing lines of code, feeding some values in one function, getting it's output, 
@@ -9,8 +9,25 @@ combining with another value, and assigning that result to a variable, etc.
 By "systematic" we mean "through a system", so "systematic assembly" means that the structure of this assembly is specified through a 
 separate logic. 
 
-If at this point, you're in need a concrete image in mind, think of the computation DAG (direct acyclic graph), 
-pipelines, or even a simple composition of functions -- but know, as you have these instances in mind, that there could be many more such "assembly systems". 
+By "operation" we mean that we the ability to operation on, and with, the objects created.
+For example, being able to add logging, or caching, or extra branches of computation to an already existing data flow.
+
+The last important word to clarify: python **objects**. 
+Yes, this means that the scope is everything python, potentially. 
+Most of the time these objects will be callables though.
+There's two main aspects in meshed tools:
+* defining the relationship of a set of objects
+* defining how use these relationships to execute, given these relationships
+
+
+If at this point, you're in need a concrete image in mind, think of the computation `DAG` (direct acyclic graph), 
+pipelines, or even a simple composition of functions -- but know, as you have these instances in mind, that there could be many more such "assembly systems". Even so, the input-output relationship that a `DAG` represents could be executed in many different ways:
+* as a single function computing leaf values from root values
+* as a template to extract many different input-output functions from, for example
+  * to make a class that fixes some attributes, then offers methods that depend on these
+  * as the expression of linked user story actions
+* as the structure of a reactive system (e.g. reactive programming, `@property`, `@cached_property`, ...)
+* as a guideline on how to dynamically find a computational path from available resources to a desired resource
 
 
 # Examples
@@ -63,6 +80,7 @@ This in includes pipelines like
 │ greet │
 └───────┘
 ```
+
 but could also have structures such as
 
 
@@ -162,12 +180,27 @@ Note; after writing this, realized I already had in another wiki devoted to this
 
 ## Try-until
 
+Express complex fallback structures for finding or computing things. 
+(Not saying that's a good idea though.)
 
-# More to come... (just notes below)
+## Self-organizing code
+
+Self-organizing code is a scary idea, so let's just mention the utility of the core functionality of such an approach: Validation of an existing organization.
 
 Enabling the specification of how the different components (say functions) can be connected.
 
 Letting a automatic (or semi-automatic) system assemble (or propose assembly structures).
 
 Connect by name, connect by type, connect by expected behavior etc.
+
+
+# More to come... 
+
+## Templated class factory
+
+## Cloning templates
+
+## The space between method and property, compute and cached
+
+
 
