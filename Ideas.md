@@ -157,6 +157,8 @@ dag = DAG(func_nodes)
 
 ## Path finders
 
+Note; after writing this, realized I already had in another wiki devoted to this: [Computational Path Resolution] wiki (https://github.com/i2mint/meshed/wiki/Computational-path-resolution), now moved to [Computational Path Resolution](https://github.com/i2mint/meshed/discussions/71) discussion.
+
 ![image](https://user-images.githubusercontent.com/1906276/181629919-a882aac5-8398-4368-9dbe-cd1d90bffd8a.png)
 
 This digraph doesn't represent a DAG computation. In fact, it's not a DAG since it has a directed cycle! 
@@ -176,7 +178,6 @@ One typical application of such path finder object arises when we want to overlo
 * Even more elegant, and reusable, would be to write a decorator that can be applied to any function using `wfs` (recognized by name and/or type, say).
 * Our path finder object brings it yet to another level, allowing us to encapsulate not only this logic from `folder_path` to `wfs`, but from many different intertwined variable kinds.
 
-Note; after writing this, realized I already had in another wiki devoted to this: [Computational Path Resolution](https://github.com/i2mint/meshed/wiki/Computational-path-resolution)
 
 ## Try-until
 
